@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi 技術全解析：從原理到 WiFi 7</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .tech-grid {
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 tech-grid">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="wifi" class="text-blue-600 w-8 h-8"></i>
+                    <span class="font-bold text-xl tracking-tight">WiFi 技術實驗室</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#basics" class="hover:text-blue-600 transition">基礎原理</a>
+                    <a href="#technical" class="hover:text-blue-600 transition">技術核心</a>
+                    <a href="#comparison" class="hover:text-blue-600 transition">世代比較 (WiFi 7)</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="relative z-10 pb-8 bg-white sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
+                <main class="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
+                    <div class="sm:text-center lg:text-left">
+                        <h1 class="text-4xl tracking-tight font-extrabold text-slate-900 sm:text-5xl md:text-6xl">
+                            <span class="block xl:inline">看不見的連線：</span>
+                            <span class="block gradient-text">WiFi 通訊架構解析</span>
+                        </h1>
+                        <p class="mt-3 text-base text-slate-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
+                            從無線電波的物理特性到 WiFi 7 的極速體驗。深入探討路由器、數據機的角色，以及數據如何在空氣中傳播。
+                        </p>
+                        <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
+                            <div class="rounded-md shadow">
+                                <a href="#comparison" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:py-4 md:text-lg transition">
+                                    查看 WiFi 5/6/7 比較表
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+        <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 bg-blue-50 flex items-center justify-center">
+            <i data-lucide="network" class="w-64 h-64 text-blue-200 animate-pulse"></i>
+        </div>
+    </header>
+
+    <!-- Section 1: 基礎原理 -->
+    <section id="basics" class="py-16 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Basics</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                    WiFi 運作基礎
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-slate-500 mx-auto">
+                    WiFi 其實就是一種高頻無線電波。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-50 rounded-xl p-8 shadow-lg border border-slate-100 hover:shadow-xl transition relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-100 rounded-full opacity-50 group-hover:scale-150 transition duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="bg-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="radio" class="text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">1. WiFi 與無線電波</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-600 text-sm">
+                            <li>WiFi 屬於電磁波頻譜中的<strong>微波</strong>範圍。</li>
+                            <li>它利用電磁波的振盪來攜帶資訊（0 與 1）。</li>
+                            <li>無需實體線路，透過空氣介質傳播。</li>
+                            <li>頻率越高（如 5GHz），攜帶資料量越大，但傳輸距離越短。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-slate-50 rounded-xl p-8 shadow-lg border border-slate-100 hover:shadow-xl transition relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-green-100 rounded-full opacity-50 group-hover:scale-150 transition duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="bg-green-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="router" class="text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">2. 數據機 vs 路由器</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-600 text-sm">
+                            <li><strong>數據機 (Modem)：</strong>翻譯官。將網路服務供應商 (ISP) 的類比訊號（光纖/電話線）轉換為電腦能懂的數位訊號。</li>
+                            <li><strong>路由器 (Router)：</strong>交通警察。將網路訊號分配給家中的多個裝置，建立區域網路 (LAN) 並提供 WiFi。</li>
+                            <li>現在很多設備是二合一 (Gateway)。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-50 rounded-xl p-8 shadow-lg border border-slate-100 hover:shadow-xl transition relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-purple-100 rounded-full opacity-50 group-hover:scale-150 transition duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="bg-purple-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="smartphone" class="text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">3. 手機如何解碼</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-600 text-sm">
+                            <li><strong>接收：</strong>手機天線感應到微弱的電磁波變化。</li>
+                            <li><strong>轉換：</strong>ADC (類比轉數位轉換器) 將波形轉為數位串流。</li>
+                            <li><strong>解調 (Demodulation)：</strong>基頻處理器根據特定規則（如 QAM）將訊號還原為二進位數據。</li>
+                            <li><strong>校驗：</strong>檢查封包是否完整，若受干擾則請求重傳。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: 技術層面深度解析 -->
+    <section id="technical" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold gradient-text">技術核心深度解析</h2>
+                <p class="mt-2 text-slate-400">IEEE 802.11 標準演進與物理特性</p>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div class="space-y-12">
+                
+                <!-- 1. IEEE Evolution -->
+                <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i data-lucide="history" class="text-blue-400"></i> IEEE 802.11 演進簡介</h3>
+                    <div class="relative border-l-2 border-slate-600 ml-3 space-y-6">
+                        <div class="ml-6 relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-slate-600"></span>
+                            <h4 class="font-bold text-slate-300">802.11b (1999)</h4>
+                            <p class="text-sm text-slate-400">WiFi 的普及起點，僅支援 2.4GHz，最高 11Mbps。</p>
+                        </div>
+                        <div class="ml-6 relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-slate-600"></span>
+                            <h4 class="font-bold text-slate-300">802.11n (WiFi 4, 2009)</h4>
+                            <p class="text-sm text-slate-400">引入 MIMO 技術，同時支援 2.4GHz 與 5GHz，速度大幅提升。</p>
+                        </div>
+                        <div class="ml-6 relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></span>
+                            <h4 class="font-bold text-white">802.11be (WiFi 7, 2024)</h4>
+                            <p class="text-sm text-slate-400">最新的技術標準，引入 320MHz 頻寬與 4K-QAM。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Frequency Bands Comparison -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
+                        <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i data-lucide="waves" class="text-yellow-400"></i> 2.4GHz 頻段</h3>
+                        <ul class="space-y-3 text-slate-300 text-sm">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400 mt-1"></i> <span><strong>波長較長：</strong>物理繞射能力強，穿牆能力較佳。</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400 mt-1"></i> <span><strong>覆蓋廣：</strong>訊號傳輸距離較遠。</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-400 mt-1"></i> <span><strong>極度擁擠：</strong>微波爐、藍牙、無線滑鼠都在用此頻段，干擾極大。</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-400 mt-1"></i> <span><strong>速度慢：</strong>頻寬較窄，傳輸速率有限。</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
+                        <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i data-lucide="zap" class="text-blue-400"></i> 5GHz / 6GHz 頻段</h3>
+                        <ul class="space-y-3 text-slate-300 text-sm">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400 mt-1"></i> <span><strong>速度極快：</strong>頻寬大 (80MHz/160MHz/320MHz)，可承載更多數據。</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400 mt-1"></i> <span><strong>干擾少：</strong>可用頻道多，不易與鄰居訊號強碰（尤其是 6GHz）。</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-400 mt-1"></i> <span><strong>穿牆弱：</strong>高頻波長短，遇到水泥牆衰減極快。</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="info" class="w-4 h-4 text-blue-400 mt-1"></i> <span><strong>適用場景：</strong>近距離高畫質串流、電競遊戲。</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3. Modulation & Interference -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
+                        <h3 class="text-xl font-bold mb-2">調變與解調 (Modulation)</h3>
+                        <p class="text-sm text-slate-400 mb-4">如何把數位資料 (0/1) 塞進無線電波？</p>
+                        <div class="space-y-3 text-sm text-slate-300">
+                            <p><strong>QAM (正交振幅調變)：</strong> 同時改變電波的「振幅」和「相位」。</p>
+                            <p>想像一個飛鏢靶，靶上的分區越多，每一鏢（訊號）能代表的數字就越大。</p>
+                            <ul class="list-disc pl-5 text-xs text-slate-400">
+                                <li>256-QAM (WiFi 5): 一次攜帶 8 bits。</li>
+                                <li>1024-QAM (WiFi 6): 一次攜帶 10 bits。</li>
+                                <li>4096-QAM (WiFi 7): 一次攜帶 12 bits (密度極高，需要極乾淨的訊號)。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
+                        <h3 class="text-xl font-bold mb-2">常見干擾原因</h3>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li class="p-2 bg-slate-700/50 rounded flex items-center gap-2">
+                                <i data-lucide="microwave" class="w-4 h-4"></i>
+                                <span><strong>同頻干擾 (Co-channel)：</strong>鄰居的 WiFi 在同一個頻道上「大聲說話」。</span>
+                            </li>
+                            <li class="p-2 bg-slate-700/50 rounded flex items-center gap-2">
+                                <i data-lucide="bluetooth" class="w-4 h-4"></i>
+                                <span><strong>非 WiFi 干擾：</strong>微波爐、藍牙裝置、無線嬰兒監視器 (主要影響 2.4GHz)。</span>
+                            </li>
+                            <li class="p-2 bg-slate-700/50 rounded flex items-center gap-2">
+                                <i data-lucide="align-justify" class="w-4 h-4"></i>
+                                <span><strong>物理阻隔：</strong>金屬（全反射）、水泥牆（高吸收）、水族箱（水吸收微波）。</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: 世代比較與抗擁塞技術 -->
+    <section id="comparison" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-slate-900">WiFi 5 vs WiFi 6 vs WiFi 7</h2>
+                <p class="mt-4 text-lg text-slate-600">為什麼新一代 WiFi 比較快且不會塞車？</p>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="overflow-x-auto shadow-xl rounded-lg mb-16 border border-slate-200">
+                <table class="w-full text-sm text-left text-slate-600">
+                    <thead class="text-xs text-slate-700 uppercase bg-slate-100 border-b border-slate-200">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 font-extrabold text-base">特性比較</th>
+                            <th scope="col" class="px-6 py-4 text-slate-500">WiFi 5 (802.11ac)</th>
+                            <th scope="col" class="px-6 py-4 text-blue-600 font-bold">WiFi 6 / 6E (802.11ax)</th>
+                            <th scope="col" class="px-6 py-4 text-purple-600 font-bold bg-purple-50">WiFi 7 (802.11be)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-white border-b hover:bg-slate-50 transition">
+                            <th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">發布年份</th>
+                            <td class="px-6 py-4">2014</td>
+                            <td class="px-6 py-4">2019 / 2021</td>
+                            <td class="px-6 py-4 bg-purple-50/50">2024</td>
+                        </tr>
+                        <tr class="bg-slate-50 border-b hover:bg-slate-100 transition">
+                            <th scope="row" class="px-6 py-4 font-medium text-slate-900">最大理論速度</th>
+                            <td class="px-6 py-4">3.5 Gbps / 6.9 Gbps</td>
+                            <td class="px-6 py-4">9.6 Gbps</td>
+                            <td class="px-6 py-4 bg-purple-50/50 font-bold">46 Gbps (極速提升)</td>
+                        </tr>
+                        <tr class="bg-white border-b hover:bg-slate-50 transition">
+                            <th scope="row" class="px-6 py-4 font-medium text-slate-900">頻段支援</th>
+                            <td class="px-6 py-4">僅 5GHz (2.4G 沿用舊標準)</td>
+                            <td class="px-6 py-4">2.4GHz + 5GHz (+ 6GHz for 6E)</td>
+                            <td class="px-6 py-4 bg-purple-50/50">2.4 + 5 + <span class="text-purple-700 font-bold">6GHz</span></td>
+                        </tr>
+                        <tr class="bg-slate-50 border-b hover:bg-slate-100 transition">
+                            <th scope="row" class="px-6 py-4 font-medium text-slate-900">最大頻寬</th>
+                            <td class="px-6 py-4">160 MHz</td>
+                            <td class="px-6 py-4">160 MHz</td>
+                            <td class="px-6 py-4 bg-purple-50/50 font-bold">320 MHz (雙倍車道)</td>
+                        </tr>
+                        <tr class="bg-white border-b hover:bg-slate-50 transition">
+                            <th scope="row" class="px-6 py-4 font-medium text-slate-900">調變技術 (QAM)</th>
+                            <td class="px-6 py-4">256-QAM</td>
+                            <td class="px-6 py-4">1024-QAM</td>
+                            <td class="px-6 py-4 bg-purple-50/50">4096-QAM (4K-QAM)</td>
+                        </tr>
+                         <tr class="bg-slate-50 hover:bg-slate-100 transition">
+                            <th scope="row" class="px-6 py-4 font-medium text-slate-900">多重連接能力</th>
+                            <td class="px-6 py-4">單向 MU-MIMO (僅下載)</td>
+                            <td class="px-6 py-4">雙向 MU-MIMO (8x8)</td>
+                            <td class="px-6 py-4 bg-purple-50/50 font-bold">雙向 MU-MIMO (16x16)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Technology Explanation -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                
+                <!-- OFDMA Section -->
+                <div class="bg-blue-50 p-8 rounded-2xl border border-blue-100">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="truck" class="text-blue-600"></i> OFDMA
+                    </h3>
+                    <p class="font-semibold text-blue-800 mb-2">解決塞車的關鍵 (WiFi 6/7)</p>
+                    <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+                        <strong>Orthogonal Frequency Division Multiple Access (正交頻分多址)</strong>
+                    </p>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-slate-700 text-sm">⛔ 舊技術 (OFDM - WiFi 5):</h4>
+                            <p class="text-xs text-slate-500 mt-1">一輛貨車（頻道）一次只能送一家人的包裹。不管包裹多小，車子都佔滿了整條路，必須送完一家才能送下一家。</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-500">
+                            <h4 class="font-bold text-blue-700 text-sm">✅ 新技術 (OFDMA - WiFi 6/7):</h4>
+                            <p class="text-xs text-slate-500 mt-1">
+                                一輛貨車可以分割成很多小格子 (Resource Units)，<strong>一次載運多家的包裹</strong>同時出發。延遲大幅降低，特別適合 IoT 裝置多工環境。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MU-MIMO Section -->
+                <div class="bg-purple-50 p-8 rounded-2xl border border-purple-100">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="users" class="text-purple-600"></i> MU-MIMO
+                    </h3>
+                    <p class="font-semibold text-purple-800 mb-2">多用戶多輸入多輸出</p>
+                    <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+                        <strong>Multi-User Multiple-Input Multiple-Output</strong>
+                    </p>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-slate-700 text-sm">🤔 概念比喻:</h4>
+                            <p class="text-xs text-slate-500 mt-1">
+                                想像銀行櫃檯。
+                            </p>
+                            <ul class="list-disc pl-4 mt-2 text-xs text-slate-500 space-y-1">
+                                <li><strong>SU-MIMO (舊):</strong> 雖然有4個行員，但一次只能專心服務1個客戶，其他人要排隊。</li>
+                                <li><strong>MU-MIMO (新):</strong> 4個行員可以<strong>同時</strong>服務4個不同的客戶。</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-purple-500">
+                            <h4 class="font-bold text-purple-700 text-sm">🚀 WiFi 7 的升級:</h4>
+                            <p class="text-xs text-slate-500 mt-1">
+                                支援到 <strong>16x16 MU-MIMO</strong>，意味著有更多的「行員」可以同時處理數據，且搭配 <strong>MLO (Multi-Link Operation)</strong>，裝置可以同時連接 2.4G 和 5G/6G 頻段傳輸，就像同時開兩台車送貨一樣快！
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-slate-400 text-sm mb-4 md:mb-0">
+                &copy; 2024 WiFi 技術解析專題. All rights reserved.
+            </div>
+            <div class="flex space-x-6 text-slate-500">
+                <span class="text-xs">Generated by AI Assistant</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Simple smooth scroll highlighting active section (Optional enhancement)
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll("nav a");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((li) => {
+                li.classList.remove("text-blue-600");
+                if (li.getAttribute("href").includes(current)) {
+                    li.classList.add("text-blue-600");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
